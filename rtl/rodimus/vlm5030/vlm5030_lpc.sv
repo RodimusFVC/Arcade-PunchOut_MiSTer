@@ -1,5 +1,7 @@
+//  SPDX-License-Identifier: BSD-3-Clause
 //  Copyright (C) 2026 Rodimus
-//  Port of MAME src/devices/sound/vlm5030.cpp (BSD-3-Clause, Tatsuyuki Satoh) with the VLM5030 tables of
+//  Port of MAME src/devices/sound/vlm5030.cpp (license:BSD-3-Clause, copyright-holders: Tatsuyuki Satoh),
+//  with the VLM5030 coefficient tables taken from the chip decap by ogoun and John McMaster.
 
 //  ROM data is sampled 3 OSC ticks after o_a is set
 module vlm5030_lpc

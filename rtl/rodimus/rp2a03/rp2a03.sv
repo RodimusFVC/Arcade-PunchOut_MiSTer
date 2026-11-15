@@ -1,4 +1,5 @@
 //  Copyright (C) 2026 Rodimus
+//  SPDX-License-Identifier: BSD-3-Clause
 
 module rp2a03
 (

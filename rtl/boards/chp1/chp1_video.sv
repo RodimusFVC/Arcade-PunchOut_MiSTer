@@ -1,5 +1,5 @@
 //  Copyright (C) 2026 Rodimus
-//  From MAME nintendo/punchout.cpp (reference) + the CHP1-02 schematic facts (Claude/punchout_schematic_facts.md):
+// Based on MAME punchout.cpp (Nicola Salmoria, BSD-3-Clause)
 
 module chp1_video
 (

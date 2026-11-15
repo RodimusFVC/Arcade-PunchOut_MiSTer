@@ -25,7 +25,7 @@
     <joystick>4-way</joystick>
     <special_controls></special_controls>
     <num_buttons>3</num_buttons>
-    <buttons names="L Blow,R Blow,KO Blow,Not Used,Coin,Start 1P,Start 2P,Pause,Not Used,Not Used,Not Used" default="A,B,X,Y,Select,Start,R,L"/>
+    <buttons names="L Blow,R Blow,KO Blow,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,X,Select,Start,R,L"/>
 
     <switches default="10,10">
         <dip name="Difficulty" bits="0,1" ids="Easy,Medium,Hard,Hardest"/>
@@ -37,7 +37,7 @@
         <dip name="Copyright" bits="15" ids="Nintendo,Nintendo of America Inc."/>
     </switches>
 
-    <!-- Index 0: MAME regions, packed store of rtl/punchout_board.sv (region table in index 1 bytes 64-111) -->
+    <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="punchita.zip|punchout.zip">
         <part crc="1d595ce2" name="chp1-c.8l"/>
         <part crc="c062fa5c" name="chp1-c.8k"/>
@@ -105,7 +105,7 @@
         <part crc="1ffd894a" name="chp1-b-8f_white.8f"/>
     </rom>
 
-    <!-- Index 1: board variant, flags, input map, ROM region table, byte 112 ROMREGION_INVERT slots (see Arcade-PunchOut.sv) -->
+    <!-- Index 1: Config -->
     <rom index="1">
         <part>
             00 01 00 00 00 00 10 10 FF FF 80 80 00 01 80 80
@@ -135,7 +135,7 @@
         </part>
     </rom>
 
-    <!-- Index 4: battery RAM (C000-C3FF) -->
+    <!-- Index 4: NVRAM -->
     <nvram index="4" size="1024"/>
 
     <remark>Punch-Out!! (Italian Bootleg)</remark>

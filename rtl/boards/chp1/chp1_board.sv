@@ -19,8 +19,8 @@ module chp1_board
 
     output chip_pool_pkg::z80pa_i_t   z80pa_0_i,
     input  chip_pool_pkg::z80pa_o_t   z80pa_0_o,
-    output chip_pool_pkg::t65_i_t     t65_0_i,
-    input  chip_pool_pkg::t65_o_t     t65_0_o,
+    output chip_pool_pkg::rp2a03_i_t  rp2a03_0_i,
+    input  chip_pool_pkg::rp2a03_o_t  rp2a03_0_o,
     output chip_pool_pkg::vlm5030_i_t vlm5030_0_i,
     input  chip_pool_pkg::vlm5030_o_t vlm5030_0_o,
 
@@ -78,13 +78,13 @@ logic [11:0] vbot_a, vbot_ab;
 logic  [7:0] wram_d, nv_d, vtop_d, vbot_d, spr1_d, spr2_d, snd_d;
 logic        wram_we, nv_we, vtop_we, vbot_we, spr1_we, spr2_we, snd_we;
 logic  [7:0] wram_q, nv_q, vtop_q, vbot_q, spr1_q, spr2_q, snd_q, vtop_qb, vbot_qb, spr1_qb, spr2_qb;
-assign pr_i[0] = '{a_addr: {4'd0, wram_a}, a_d: wram_d, a_we: wram_we, b_addr: 15'd0, b_d: 8'd0, b_we: 1'b0};
-assign pr_i[1] = '{a_addr: {5'd0, nv_a},   a_d: nv_d,   a_we: nv_we,   b_addr: {5'd0, nvs_addr}, b_d: nvs_din, b_we: nvs_we};
-assign pr_i[2] = '{a_addr: {4'd0, vtop_a}, a_d: vtop_d, a_we: vtop_we, b_addr: {4'd0, vtop_ab}, b_d: 8'd0, b_we: 1'b0};
-assign pr_i[3] = '{a_addr: {3'd0, vbot_a}, a_d: vbot_d, a_we: vbot_we, b_addr: {3'd0, vbot_ab}, b_d: 8'd0, b_we: 1'b0};
-assign pr_i[4] = '{a_addr: {4'd0, spr1_a}, a_d: spr1_d, a_we: spr1_we, b_addr: {4'd0, spr1_ab}, b_d: 8'd0, b_we: 1'b0};
-assign pr_i[5] = '{a_addr: {4'd0, spr2_a}, a_d: spr2_d, a_we: spr2_we, b_addr: {4'd0, spr2_ab}, b_d: 8'd0, b_we: 1'b0};
-assign pr_i[6] = '{a_addr: {4'd0, snd_a},  a_d: snd_d,  a_we: snd_we,  b_addr: 15'd0, b_d: 8'd0, b_we: 1'b0};
+assign pr_i[0] = '{a_addr: {5'd0, wram_a}, a_d: wram_d, a_we: wram_we, b_addr: 16'd0, b_d: 8'd0, b_we: 1'b0};
+assign pr_i[1] = '{a_addr: {6'd0, nv_a},   a_d: nv_d,   a_we: nv_we,   b_addr: {6'd0, nvs_addr}, b_d: nvs_din, b_we: nvs_we};
+assign pr_i[2] = '{a_addr: {5'd0, vtop_a}, a_d: vtop_d, a_we: vtop_we, b_addr: {5'd0, vtop_ab}, b_d: 8'd0, b_we: 1'b0};
+assign pr_i[3] = '{a_addr: {4'd0, vbot_a}, a_d: vbot_d, a_we: vbot_we, b_addr: {4'd0, vbot_ab}, b_d: 8'd0, b_we: 1'b0};
+assign pr_i[4] = '{a_addr: {5'd0, spr1_a}, a_d: spr1_d, a_we: spr1_we, b_addr: {5'd0, spr1_ab}, b_d: 8'd0, b_we: 1'b0};
+assign pr_i[5] = '{a_addr: {5'd0, spr2_a}, a_d: spr2_d, a_we: spr2_we, b_addr: {5'd0, spr2_ab}, b_d: 8'd0, b_we: 1'b0};
+assign pr_i[6] = '{a_addr: {5'd0, snd_a},  a_d: snd_d,  a_we: snd_we,  b_addr: 16'd0, b_d: 8'd0, b_we: 1'b0};
 assign wram_q = pr_o[0].a_q;
 assign nv_q   = pr_o[1].a_q;  assign nvs_dout = pr_o[1].b_q;
 assign vtop_q = pr_o[2].a_q;  assign vtop_qb  = pr_o[2].b_q;
@@ -231,12 +231,15 @@ logic        s_rw;
 logic  [7:0] s_do, s_di;
 logic [15:0] s_aux_a, s_aux_b;
 
-rp2a03 apu2a03
-(
-    .clk(clk), .reset(reset | mlatch[3]), .ce(s_ce), .nmi_n(~vb),
-    .t65_i(t65_0_i), .t65_o(t65_0_o),
-    .ext_a(sa), .ext_rw(s_rw), .ext_dout(s_do), .ext_din(s_di), .aux_a(s_aux_a), .aux_b(s_aux_b)
-);
+assign rp2a03_0_i.reset   = reset | mlatch[3];
+assign rp2a03_0_i.ce      = s_ce;
+assign rp2a03_0_i.nmi_n   = ~vb;
+assign rp2a03_0_i.ext_din = s_di;
+assign sa      = rp2a03_0_o.ext_a;
+assign s_rw    = rp2a03_0_o.ext_rw;
+assign s_do    = rp2a03_0_o.ext_dout;
+assign s_aux_a = rp2a03_0_o.aux_a;
+assign s_aux_b = rp2a03_0_o.aux_b;
 
 assign snd_a  = sa[10:0];
 assign snd_d  = s_do;

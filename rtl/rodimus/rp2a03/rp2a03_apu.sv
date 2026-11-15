@@ -1,5 +1,6 @@
 //  From the 2A03 die schematics (Breaks wiki)
 //  Copyright (C) 2026 Rodimus
+//  SPDX-License-Identifier: BSD-3-Clause
 
 module rp2a03_apu
 (

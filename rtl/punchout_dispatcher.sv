@@ -58,7 +58,7 @@ wire  [7:0] z80pa_0_do;
 wire        z80pa_0_m1_n, z80pa_0_mreq_n, z80pa_0_iorq_n, z80pa_0_rd_n, z80pa_0_wr_n, z80pa_0_rfsh_n;
 
 /* verilator lint_off PINCONNECTEMPTY */
-T80pa #(.Mode(0)) z80pa_0
+t80sv_T80pa #(.Mode(0)) z80pa_0
 (
     .RESET_n (~reset & z80pa_0_i.reset_n), .CLK(clk), .CEN_p(z80pa_0_i.cen_p), .CEN_n(z80pa_0_i.cen_n),
     .WAIT_n  (z80pa_0_i.wait_n), .INT_n(z80pa_0_i.int_n), .NMI_n(z80pa_0_i.nmi_n), .BUSRQ_n(1'b1),
@@ -78,15 +78,25 @@ chip_pool_pkg::t65_o_t t65_0_o;
 
 wire [23:0] t65_0_a24;
 /* verilator lint_off PINCONNECTEMPTY */
-T65 t65_0
+t65sv_T65 t65_0
 (
     .Mode(2'b00), .Res_n(t65_0_i.res_n), .Enable(t65_0_i.enable), .Clk(clk), .Rdy(t65_0_i.rdy),
-    .Abort_n(1'b1), .IRQ_n(t65_0_i.irq_n), .NMI_n(t65_0_i.nmi_n), .SO_n(1'b1), .R_W_n(t65_0_o.rw), .Sync(), .EF(),
+    .Abort_n(1'b1), .IRQ_n(t65_0_i.irq_n), .NMI_n(t65_0_i.nmi_n), .SO_n(1'b1), .R_W_n(t65_0_o.rw), .Sync(t65_0_o.sync), .EF(),
     .MF(), .XF(), .ML_n(), .VP_n(), .VDA(), .VPA(), .A(t65_0_a24), .DI(t65_0_i.di), .DO(t65_0_o.dout), .Regs(),
     .NMI_ack()
 );
 /* verilator lint_on PINCONNECTEMPTY */
 assign t65_0_o.a = t65_0_a24[15:0];
+
+chip_pool_pkg::rp2a03_i_t rp2a03_0_i;
+chip_pool_pkg::rp2a03_o_t rp2a03_0_o;
+rp2a03 rp2a03_0
+(
+    .clk(clk), .reset(reset | rp2a03_0_i.reset), .ce(rp2a03_0_i.ce), .nmi_n(rp2a03_0_i.nmi_n),
+    .t65_i(t65_0_i), .t65_o(t65_0_o),
+    .ext_a(rp2a03_0_o.ext_a), .ext_rw(rp2a03_0_o.ext_rw), .ext_dout(rp2a03_0_o.ext_dout), .ext_din(rp2a03_0_i.ext_din),
+    .aux_a(rp2a03_0_o.aux_a), .aux_b(rp2a03_0_o.aux_b)
+);
 
 chip_pool_pkg::vlm5030_i_t vlm5030_0_i;
 chip_pool_pkg::vlm5030_o_t vlm5030_0_o;
@@ -211,10 +221,10 @@ endgenerate
 /////////////////////////////  Boards  /////////////////////////////
 
 chip_pool_pkg::z80pa_i_t   chp1_z80pa_0_i;
-chip_pool_pkg::t65_i_t     chp1_t65_0_i;
+chip_pool_pkg::rp2a03_i_t  chp1_rp2a03_0_i;
 chip_pool_pkg::vlm5030_i_t chp1_vlm5030_0_i;
 assign z80pa_0_i   = chp1_z80pa_0_i;
-assign t65_0_i     = chp1_t65_0_i;
+assign rp2a03_0_i  = chp1_rp2a03_0_i;
 assign vlm5030_0_i = chp1_vlm5030_0_i;
 
 chp1_board chp1
@@ -222,7 +232,7 @@ chp1_board chp1
     .clk(clk), .reset(reset), .pause(pause), .variant(variant),
     .in0(in0), .in1(in1), .dsw1(dsw1), .dsw2(dsw2),
     .crt_flip(crt_flip), .h_adj(h_adj), .v_adj(v_adj),
-    .z80pa_0_i(chp1_z80pa_0_i), .z80pa_0_o(z80pa_0_o), .t65_0_i(chp1_t65_0_i), .t65_0_o(t65_0_o),
+    .z80pa_0_i(chp1_z80pa_0_i), .z80pa_0_o(z80pa_0_o), .rp2a03_0_i(chp1_rp2a03_0_i), .rp2a03_0_o(rp2a03_0_o),
     .vlm5030_0_i(chp1_vlm5030_0_i), .vlm5030_0_o(vlm5030_0_o),
     .rom0_slot(rom0_slot), .rom0_a(rom0_a), .rom0_d(rom0_d), .rom0b_slot(rom0b_slot), .rom0b_a(rom0b_a), .rom0b_d(rom0b_d),
     .rom1_a(rom1_ab), .rom1_d(rom1_qb), .rom1b_a(rom1_aa), .rom1b_d(rom1_qa),

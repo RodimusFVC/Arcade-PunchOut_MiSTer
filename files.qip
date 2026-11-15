@@ -10,12 +10,12 @@ set_global_assignment -name SYSTEMVERILOG_FILE rtl/boards/chp1/chp1_board.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/boards/chp1/chp1_speech_lpf.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/boards/chp1/chs1_exp.sv
 
-set_global_assignment -name SYSTEMVERILOG_FILE rtl/sound/rp2a03_apu.sv
-set_global_assignment -name SYSTEMVERILOG_FILE rtl/sound/rp2a03.sv
-set_global_assignment -name SYSTEMVERILOG_FILE rtl/sound/vlm5030_lpc.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/rodimus/rp2a03/rp2a03_apu.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/rodimus/rp2a03/rp2a03.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/rodimus/vlm5030/vlm5030_lpc.sv
 
-set_global_assignment -name QIP_FILE rtl/cpu/T80/T80.qip
-set_global_assignment -name QIP_FILE rtl/cpu/T65/t65.qip
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/rodimus/t80sv/t80sv_all.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/rodimus/t65sv/t65sv_all.sv
 
 set_global_assignment -name VERILOG_FILE rtl/mister_custom/pause.v
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/mister_custom/controllers.sv

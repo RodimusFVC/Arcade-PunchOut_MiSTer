@@ -1,5 +1,5 @@
 //  Copyright (C) 2026 Rodimus
-//  From MAME nintendo/punchout.cpp (spunchout_state: exp_r / exp_w / rp5h01_reset_w / rp5h01_clock_w) and the
+// Based on MAME punchout.cpp (Nicola Salmoria, BSD-3-Clause)
 
 module chs1_exp
 (
