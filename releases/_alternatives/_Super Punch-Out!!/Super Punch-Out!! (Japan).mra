@@ -37,6 +37,36 @@
         <dip name="Coinage" bits="8,11" ids="6C/1C,5C/1C,4C/1C,4C/1C,3C/1C,2C/1C,1C/1C,1C/1C,1 Coin/3 Credits (2 Credits/1 Play),1C/2C,1 Coin/2 Credits (3 Credits/1 Play),1C/3C,1C/4C,1C/5C,1C/6C,Free Play" values="8,4,3,9,12,1,0,14,13,2,11,5,6,10,7,15"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 01 00 00 40 00 10 10 FF FF 80 80 00 01 80 80
+            2E 00 06 07 00 00 08 00 04 03 01 02 00 12 16 11
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 C0 00 C0 00 E0 00 20 00 E0 00 00 00
+            40 00 20 01 00 00 40 00 60 01 00 00 80 02 E0 03
+            00 00 80 00 60 04 00 00 40 00 00 00 00 00 1C 00
+            04 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 01 02 03 04 05 FF FF FF FF FF FF FF FF FF FF
+            FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+            FF FF FF FF FF FF FF 06 FF FF FF FF FF FF FF FF
+            FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+            07 08 FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+            FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+            09 0A FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+            FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+            0B 0C 0D 0E 0F 10 11 FF 12 13 14 15 16 17 18 FF
+            19 1A 1B 1C 1D 1E FF FF FF FF FF FF FF FF FF FF
+            1F 20 FF FF 21 22 FF FF FF FF FF FF FF FF FF FF
+            FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+            23 24 FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+            FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+            FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+            FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="spnchoutj.zip|spnchout.zip">
         <part crc="dc2a592b" name="chs1c8la.bin"/>
@@ -99,38 +129,9 @@
         <part crc="1663eed7" name="chs1-b-8f_white.8f"/>
     </rom>
 
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            01 01 00 00 40 00 10 10 FF FF 80 80 00 01 80 80
-            2E 00 06 07 00 00 08 00 04 03 01 02 00 12 16 11
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 C0 00 C0 00 E0 00 20 00 E0 00 00 00
-            40 00 20 01 00 00 40 00 60 01 00 00 80 02 E0 03
-            00 00 80 00 60 04 00 00 40 00 00 00 00 00 1C 00
-            04 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 01 02 03 04 05 FF FF FF FF FF FF FF FF FF FF
-            FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
-            FF FF FF FF FF FF FF 06 FF FF FF FF FF FF FF FF
-            FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
-            07 08 FF FF FF FF FF FF FF FF FF FF FF FF FF FF
-            FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
-            09 0A FF FF FF FF FF FF FF FF FF FF FF FF FF FF
-            FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
-            0B 0C 0D 0E 0F 10 11 FF 12 13 14 15 16 17 18 FF
-            19 1A 1B 1C 1D 1E FF FF FF FF FF FF FF FF FF FF
-            1F 20 FF FF 21 22 FF FF FF FF FF FF FF FF FF FF
-            FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
-            23 24 FF FF FF FF FF FF FF FF FF FF FF FF FF FF
-            FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
-            FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
-            FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
-        </part>
-    </rom>
-
     <!-- Index 4: NVRAM -->
-    <nvram index="4" size="1024"/>
+    <rom index="4"></rom>
+    <nvram index="4" size="1024"></nvram>
 
     <remark>Super Punch-Out!! (Japan) (Nintendo)</remark>
     <mratimestamp>20261024000000</mratimestamp>

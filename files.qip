@@ -4,7 +4,7 @@ set_global_assignment -name SYSTEMVERILOG_FILE rtl/chip_pool_pkg.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/ram_pool_pkg.sv
 set_global_assignment -name SYSTEMVERILOG_FILE Arcade-PunchOut.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/punchout_dispatcher.sv
-set_global_assignment -name SYSTEMVERILOG_FILE rtl/punchout_layout.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/dispatcher/punchout_layout.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/boards/chp1/chp1_video.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/boards/chp1/chp1_board.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/boards/chp1/chp1_speech_lpf.sv
